@@ -156,5 +156,71 @@
       }
     }
   </script>
+
+  <!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
+
+<script>
+  // Función de login
+  function login() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const message = document.getElementById('message');
+
+    if (!email || !password) {
+      message.textContent = 'Por favor completa todos los campos';
+      return;
+    }
+
+    auth.signInWithEmailAndPassword(email, password)
+      .then(() => {
+        window.location.href = 'index.html';
+      })
+      .catch(error => {
+        message.textContent = error.message;
+      });
+  }
+
+  // Función de registro
+  function register() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const message = document.getElementById('message');
+
+    if (!email || !password) {
+      message.textContent = 'Por favor completa todos los campos';
+      return;
+    }
+
+    auth.createUserWithEmailAndPassword(email, password)
+      .then(() => {
+        message.textContent = '✅ Usuario creado';
+        message.style.color = 'green';
+        setTimeout(() => window.location.href = 'index.html', 1000);
+      })
+      .catch(error => {
+        message.textContent = error.message;
+      });
+  }
+
+  // Alternar entre login y registro
+  function toggleMode() {
+    const btn = document.querySelector('button[onclick="register()"]');
+    const title = document.querySelector('h2');
+    const msg = document.getElementById('message');
+    
+    if (btn.textContent === 'Registrar') {
+      btn.textContent = 'Iniciar sesión';
+      title.textContent = 'Crear cuenta';
+      msg.textContent = 'Ingresa tus datos para registrarte';
+    } else {
+      btn.textContent = 'Registrar';
+      title.textContent = 'Iniciar sesión';
+      msg.textContent = '';
+    }
+  }
+</script>
 </body>
 </html>

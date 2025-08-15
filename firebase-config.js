@@ -1,4 +1,4 @@
-// Inicializa Firebase con tu configuración
+// Configuración de Firebase
 const firebaseConfig = {
   apiKey: "AIzaSyC_6BPADMOmnGInDokttBkWYNPQd26l58g",
   authDomain: "cotizador-auto-pwa.firebaseapp.com",
@@ -9,11 +9,11 @@ const firebaseConfig = {
   measurementId: "G-LSMNQJRCKZ"
 };
 
-// Inicializa la app de Firebase
-const app = firebase.initializeApp(firebaseConfig);
+// Inicializa Firebase
+firebase.initializeApp(firebaseConfig);
 
 // Exporta el servicio de autenticación
 const auth = firebase.auth();
 
-// Habilita persistencia de sesión (el usuario se mantiene logueado)
+// Habilita persistencia local (el usuario se mantiene logueado)
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);

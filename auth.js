@@ -1,23 +1,26 @@
-// Importa Firebase Auth
-import { auth } from './firebase-config.js';
-
-// Escucha el estado de autenticación del usuario
+// Escucha cambios en el estado de autenticación
 auth.onAuthStateChanged((user) => {
-  const authCheck = document.getElementById('auth-check');
-
+  const isLoginPage = window.location.pathname.includes('login.html');
+  
   if (user) {
-    // Usuario autenticado → mostrar el cotizador
-    document.body.style.display = 'block'; // Asegura que todo se muestre
-    if (authCheck) authCheck.style.display = 'none';
+    // Usuario autenticado
+    if (isLoginPage) {
+      // Si está en login.html, redirigir al cotizador
+      window.location.href = 'index.html';
+    } else {
+      // En index.html: mostrar contenido
+      document.body.style.display = 'block';
+    }
   } else {
-    // No hay usuario → redirigir al login
-    if (window.location.pathname !== '/login.html') {
+    // No hay usuario
+    if (!isLoginPage) {
+      // Si está en index.html, redirigir al login
       window.location.href = 'login.html';
     }
   }
 });
 
-// Función para salir (logout)
+// Función para cerrar sesión
 function logout() {
   auth.signOut().then(() => {
     window.location.href = 'login.html';
